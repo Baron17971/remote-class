@@ -660,9 +660,11 @@ export default function App() {
       <html dir="rtl">
         <head>
           <title>מערך שיעור - מודל חז"ק</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
           ${styles}
           <style>
-            @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
             body { 
               font-family: "Heebo", sans-serif; 
               background: white !important; 
