@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Varela Round", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --color-lilac-50: #FDF8FD;
+  --color-lilac-100: #F7E5F6;
+  --color-lilac-200: #E6B9E1;
+  --color-lilac-300: #B988B1;
+  --color-lilac-400: #8D648A;
+  --color-sage-green: #6D7B5D;
+  --color-harish-blue: #7593D5;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-lilac-50 text-slate-800 antialiased;
+  }
+}
+
+.markdown-body {
+  @apply text-sm leading-relaxed;
+}
+
+.markdown-body p {
+  @apply mb-2;
+}
+
+.markdown-body ul {
+  @apply list-disc list-inside mb-2;
+}
+
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Show only the printable area and its children */
+  #printable-area, #printable-area * {
+    visibility: visible;
+  }
+  
+  /* Position the printable area at the top */
+  #printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    visibility: visible;
+    display: block !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide specific elements that might still be visible */
+  header, footer, button, .no-print {
+    display: none !important;
+  }
+
+  /* Ensure background colors and RTL are preserved */
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    direction: rtl !important;
+    background: white !important;
+  }
+
+  /* Page breaks */
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 20px;
+  }
+}
+
+#printable-area {
+  display: none;
+}
